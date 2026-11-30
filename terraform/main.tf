@@ -60,10 +60,12 @@ data "aws_iam_policy_document" "trust" {
     }
 
     # The token must come from this exact repo + branch.
+    # GitHub's immutable subject format includes numeric owner/repo IDs,
+    # so a deleted-and-recreated repo with the same name can't match.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_owner}/${var.github_repo}:ref:refs/heads/${var.allowed_branch}"]
+      values   = ["repo:${var.github_owner}@${var.github_owner_id}/${var.github_repo}@${var.github_repo_id}:ref:refs/heads/${var.allowed_branch}"]
     }
   }
 }

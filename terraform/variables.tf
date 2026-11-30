@@ -1,4 +1,4 @@
-variable "aws_region" {
+ variable "aws_region" {
   description = "AWS Region for all resources."
   type        = string
   default     = "us-east-2"
@@ -20,4 +20,16 @@ variable "allowed_branch" {
   description = "Only workflows running on this branch can deploy."
   type        = string
   default     = "main"
+}
+
+variable "github_owner_id" {
+  description = "Numeric ID of the GitHub owner (used in GitHub's immutable OIDC subject)."
+  type        = string
+  default     = "246022139"
+}
+
+variable "github_repo_id" {
+  description = "Numeric ID of the GitHub repo (used in GitHub's immutable OIDC subject)."
+  type        = string
+  default     = "1477057968"
 }
