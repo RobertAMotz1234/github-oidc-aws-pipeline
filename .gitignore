@@ -1,0 +1,9 @@
+# Terraform working files and state (state can contain sensitive values)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+
+# Hand-written practice copy (not part of the project)
+practice/
